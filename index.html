@@ -16,6 +16,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="insights/interface.css">
 </head>
 <body>
 
@@ -150,6 +151,7 @@
             <!-- TOP NAVIGATION TABS -->
             <div class="navigation-tabs-container">
                 <button class="nav-tab-btn active" onclick="navigateSubPage('home', this)">Home Dashboard</button>
+                <button hidden id="givingNav" class="nav-tab-btn" onclick="navigateSubPage('giving', this)">Giving insights</button>
                 <button class="nav-tab-btn" onclick="navigateSubPage('namaz-ramzan', this)">🕌 Namaz & Ramadan 30-Day Desk</button>
                 <button class="nav-tab-btn" onclick="navigateSubPage('islamic-cal', this)">🌙 Islamic Calendar & Holidays</button>
                 <button class="nav-tab-btn" onclick="navigateSubPage('about', this)">About Us</button>
@@ -215,6 +217,7 @@
                 <!-- Core Views Segment Routing -->
                 <div class="sub-pages-routing-station">
                     
+                    <section id="sub-page-giving" class="app-sub-section giving-panel" aria-label="Giving insights"></section>
                     <!-- TAB 1: HOME DASHBOARD -->
                     <div id="sub-page-home" class="app-sub-section active">
                         <div id="budgetAlertBox" class="budget-alert-banner budget-short"></div>
@@ -279,6 +282,7 @@
 
                             <!-- CATEGORIZED ADMIN SUB-TAB NAVIGATION -->
                             <div class="admin-nav-tabs">
+                                <button class="admin-tab-btn" onclick="switchAdminSubTab('adm-publish', this)">Publishing &amp; traffic</button>
                                 <button class="admin-tab-btn active" onclick="switchAdminSubTab('adm-letterhead', this)">📜 Letterhead Studio</button>
                                 <button class="admin-tab-btn" onclick="switchAdminSubTab('adm-controls', this)">👁️ Controls & Meal Settings</button>
                                 <button class="admin-tab-btn" onclick="switchAdminSubTab('adm-entries', this)">➕ Ledger & Profiles</button>
@@ -289,6 +293,7 @@
                                 <button class="admin-tab-btn" onclick="switchAdminSubTab('adm-exports', this)">⚙️ Data & Exports</button>
                             </div>
 
+                            <section id="adm-tab-publish" class="admin-module-panel giving-panel" aria-label="Publishing and traffic"></section>
                             <!-- MODULE 1: LETTERHEAD STUDIO -->
                             <div id="adm-tab-letterhead" class="admin-module-panel active">
                                 <div class="admin-sub-tag id-emerald">📜 Official Letterhead Studio & AI Assistant</div>
@@ -1194,5 +1199,7 @@
 
     <!-- Script Application Logic Link -->
     <script src="script.js"></script>
+    <script src="insights/connection.js"></script>
+    <script src="insights/interface.js"></script>
 </body>
 </html>
