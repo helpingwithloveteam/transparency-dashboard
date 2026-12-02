@@ -17,7 +17,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="insights/interface.css">
-    <link rel="stylesheet" href="mobile-layout.css">
+    <link rel="stylesheet" href="mobile-layout.css?v=2">
 </head>
 <body>
 
@@ -178,6 +178,7 @@
 
                     <div class="sidebar-section-title">Reports Broadcast</div>
                     <a href="https://chat.whatsapp.com/FNuEkHfLjZM4nIna0Wv4rT" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-join">Join WhatsApp Updates</a>
+                    <a class="direct-support-number" href="https://wa.me/919177516440" target="_blank" rel="noopener noreferrer">WhatsApp chat · +91 91775 16440</a>
 
                     <div class="admin-section-divider"></div>
                     <div class="sidebar-section-title">Secure Donation Gate</div>
@@ -884,27 +885,9 @@
         </div>
     </div>
 
-    <!-- 💬 FLOATING AI CHAT/SUPPORT DESK WIDGET -->
-    <button class="floating-chat-trigger" onclick="toggleFloatingChatWidget()" title="Open Support & Inquiry Chat">
-        💬
-    </button>
-
-    <div class="floating-chat-window" id="floatingChatWidget">
-        <div class="chat-window-header">
-            <span>💬 Giving with Love Direct Support</span>
-            <span style="cursor:pointer; font-size:16px;" onclick="toggleFloatingChatWidget()">✖</span>
-        </div>
-        <div class="chat-window-body">
-            <p style="font-size:11px; color:var(--text-dim); margin:0;">Have a question, feedback, or payment update? Send a direct message to our lead administrator:</p>
-            <div class="input-wrap">
-                <input type="text" id="floatingMsgSender" placeholder="Your Name or Mobile (Optional)" style="font-size:12px;">
-            </div>
-            <div class="input-wrap">
-                <textarea id="floatingMsgText" placeholder="Type your message, query, or suggestion..." style="min-height:85px; font-size:12px;"></textarea>
-            </div>
-            <button class="btn-core bg-emerald" style="width:100%; font-weight:bold; font-size:12px;" onclick="dispatchFloatingPublicMessage()">Transmit Message to Admin Desk 🚀</button>
-        </div>
-    </div>
+    <a href="https://wa.me/919177516440" class="floating-chat-trigger"
+       aria-label="Chat on WhatsApp with Giving with Love at +91 91775 16440"
+       title="Chat on WhatsApp · +91 91775 16440" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span></a>
 
     <!-- 🤲 PUBLIC DUA REQUEST MODAL OVERLAY -->
     <div class="admin-gate-overlay" id="publicDuaModal">

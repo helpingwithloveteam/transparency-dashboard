@@ -8,7 +8,7 @@
     .top-whatsapp-sub-line { margin-top: 2px; font-size: 12px; line-height: 1.4; }
     .mobile-details { min-width: 0; }
     .mobile-details > summary { cursor: pointer; padding: 11px 12px; min-height: 44px; box-sizing: border-box; font-size: 13px; font-weight: 650; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
-    .mobile-details > summary:focus-visible, .mobile-tools button:focus-visible { outline: 2px solid #71d6ff; outline-offset: -3px; }
+    .mobile-details > summary:focus-visible, .mobile-tools :is(button, a):focus-visible { outline: 2px solid #71d6ff; outline-offset: -3px; }
     .mobile-notice { color: #ffe7eb; background: #51182c; border-bottom: 1px solid #84364b; }
     .mobile-notice > summary { padding-inline: 14px; }
     .mobile-notice .news-ticker-container { background: transparent !important; border: 0 !important; padding: 0 14px 12px !important; box-shadow: none !important; }
@@ -47,7 +47,54 @@
     .giving-panel .giving-actions { gap: 6px; }
     .giving-panel .giving-actions button { min-height: 44px; }
     .mobile-tools { position: fixed; z-index: 998; inset: auto 0 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: #112034; border-top: 1px solid #32455d; padding: 2px 8px calc(2px + env(safe-area-inset-bottom)); }
-    .mobile-tools button { position: static; width: 100%; height: 44px; gap: 6px; margin: 0; background: transparent; border: 0; box-shadow: none; color: #dce8f1; border-radius: 6px; transform: none; font-size: 14px; }
-    .mobile-tools button span { font: 600 12px/1.2 system-ui,sans-serif; }
+    .mobile-tools :is(button, a) { position: static; width: 100%; height: 44px; gap: 6px; margin: 0; background: transparent; border: 0; box-shadow: none; color: #dce8f1; border-radius: 6px; transform: none; font-size: 14px; }
+    .mobile-tools :is(button, a) span { font: 600 12px/1.2 system-ui,sans-serif; }
     #floatingChatWidget { bottom: calc(53px + env(safe-area-inset-bottom)); right: 10px; width: 350px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 72px); overflow-y: auto; }
+}
+
+/* Keep a badge's background and border in one box, including on wrapped labels. */
+.table-responsive .badge-status,
+#attendanceTableBody td > span {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1.35;
+}
+.table-responsive :is(.status-active, .status-rare, .status-inactive),
+#attendanceTableBody td > span {
+    white-space: nowrap;
+}
+.table-responsive .badge-status:not(.status-active, .status-rare, .status-inactive) {
+    max-inline-size: 24ch;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.floating-chat-trigger { text-decoration: none; }
+.direct-support-number {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--emerald-light);
+    font-size: 13px;
+    text-underline-offset: 3px;
+}
+@media screen and (max-width: 700px) {
+    .table-responsive {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .table-responsive table {
+        table-layout: auto;
+        width: max-content;
+        min-width: 100%;
+    }
+    .table-responsive :is(td, th) {
+        max-width: 32ch;
+        padding: 9px 10px;
+        line-height: 1.45;
+        overflow-wrap: break-word;
+    }
+    .table-responsive td[colspan] { white-space: normal; }
+    .table-responsive :is(th, td) { vertical-align: middle; }
 }
