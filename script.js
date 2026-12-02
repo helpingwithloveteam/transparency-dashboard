@@ -253,6 +253,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     updateCurrentMonthGoalProgressBar();
     switchSystemMonth(selectedActiveMonth);
+    window.dispatchEvent(new Event("giving-ledger-ready"));
 });
 
 function transitionToDashboard() {
@@ -320,7 +321,7 @@ async function loadInitialJsonDataEngine() {
         });
         if(res.ok) {
             const data = await res.json();
-            if (Array.isArray(data.record) && data.record.length > 0) {
+            if (Array.isArray(data.record)) {
                 dynamicMasterLedger = data.record.map(normalizeLedgerItem);
                 localStorage.setItem('dynamicMasterLedger', JSON.stringify(dynamicMasterLedger));
                 return;
