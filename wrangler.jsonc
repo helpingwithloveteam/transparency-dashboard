@@ -1,0 +1,9 @@
+{
+  "name": "giving-with-love-tracking",
+  "main": "tracking-worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "durable_objects": {"bindings": [{"name": "TRACKING", "class_name": "TrafficStore"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["TrafficStore"]}]
+}
