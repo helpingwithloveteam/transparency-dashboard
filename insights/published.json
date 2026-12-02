@@ -1,0 +1,29 @@
+{
+  "revision": 0,
+  "flags": {
+    "period": true,
+    "purpose": true,
+    "mode": true,
+    "donor": true,
+    "minimum": true,
+    "maximum": true,
+    "sort": true,
+    "records": true,
+    "total": true,
+    "count": true,
+    "contributors": true,
+    "average": true,
+    "median": true,
+    "largest": true,
+    "repeat": true,
+    "months": true,
+    "purposes": true,
+    "methods": true,
+    "compare": true,
+    "csv": true,
+    "summary": true,
+    "traffic": false,
+    "motion": true
+  },
+  "tracking": true
+}
