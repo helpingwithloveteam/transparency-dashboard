@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giving with Love - Executive Admin Command Desk</title>
     
     <!-- CSS Core Modularity Pipeline -->
@@ -17,6 +17,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="insights/interface.css">
+    <link rel="stylesheet" href="mobile-layout.css">
 </head>
 <body>
 
@@ -74,7 +75,7 @@
     </div>
 
     <!-- 🤲 PUBLIC DUA REQUEST WALL BAR (TOP MAIN PAGE) -->
-    <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-bottom: 2px solid var(--emerald-primary); padding: 12px 15px; color: #fff;">
+    <div class="dua-request-strip" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-bottom: 2px solid var(--emerald-primary); padding: 12px 15px; color: #fff;">
         <div style="max-width: 1250px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <div style="display:flex; align-items:center; gap:10px;">
                 <span style="font-size: 20px;">🤲</span>
@@ -238,7 +239,7 @@
                         </div>
 
                         <!-- 📊 VISUAL GOAL PROGRESS BAR ENGINE & STAR DONORS TRIGGER BUTTON -->
-                        <div class="card-view" style="margin-top:-10px; margin-bottom: 20px; padding: 16px;">
+                        <div class="card-view monthly-target" style="margin-top:-10px; margin-bottom: 20px; padding: 16px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
                                 <span style="font-weight:bold; font-size:13px; color:#60a5fa;">🎯 Monthly Target Progress</span>
                                 <div style="display:flex; gap:8px; align-items:center;">
@@ -1201,5 +1202,74 @@
     <script src="script.js"></script>
     <script src="insights/connection.js"></script>
     <script src="insights/interface.js"></script>
+<script>
+(() => {
+    const phone = window.matchMedia('(max-width: 700px)');
+    const undo = [];
+    function move(node, parent) {
+        const marker = document.createComment('mobile layout');
+        node.before(marker);
+        parent.append(node);
+        undo.push(() => marker.replaceWith(node));
+    }
+    function group(container, label, items, className, afterSelect) {
+        const details = document.createElement('details');
+        details.className = className;
+        const summary = document.createElement('summary');
+        summary.textContent = label;
+        details.append(summary);
+        container.before(details);
+        undo.push(() => details.remove());
+        items.forEach(item => move(item, details));
+        if (afterSelect) {
+            const update = () => {
+                const active = container.querySelector('button.active:not([hidden])');
+                summary.textContent = active ? label + ' · ' + active.textContent.trim() : label;
+            };
+            const observer = new MutationObserver(update);
+            observer.observe(container, {subtree:true, attributes:true, attributeFilter:['class','hidden']});
+            undo.push(() => observer.disconnect());
+            container.addEventListener('click', afterSelect);
+            undo.push(() => container.removeEventListener('click', afterSelect));
+            update();
+        }
+        return details;
+    }
+    function closeMenu(event) {
+        if (event.target.closest('button')) {
+            const menu = event.currentTarget.closest('details');
+            menu.open = false;
+            menu.querySelector('summary').focus({preventScroll:true});
+        }
+    }
+    function arrange() {
+        while (undo.length) undo.pop()();
+        if (!phone.matches) return;
+        const calendar = document.querySelector('.top-banner-meta-left');
+        group(calendar, 'Calendar, clock & prayer times', [calendar], 'mobile-details mobile-calendar');
+        const notice = document.querySelector('.news-ticker-container:not(#emergencyAlertBanner)');
+        group(notice, 'Live alert · Donation reminder', [notice], 'mobile-details mobile-notice');
+        for (const [selector, label] of [['.navigation-tabs-container','Section'],['.admin-nav-tabs','Admin tools']]) {
+            const nav = document.querySelector(selector);
+            group(nav, label, [nav], 'mobile-details mobile-menu', closeMenu);
+        }
+        const dock = document.createElement('nav');
+        dock.className = 'mobile-tools';
+        dock.setAttribute('aria-label','Page tools');
+        document.body.append(dock);
+        undo.push(() => dock.remove());
+        for (const [selector, label] of [['#scrollToTopBtn','Top'],['#scrollToBottomBtn','Bottom'],['.floating-chat-trigger','Chat']]) {
+            const button = document.querySelector(selector);
+            move(button, dock);
+            const text = document.createElement('span');
+            text.textContent = label;
+            button.append(text);
+            undo.push(() => text.remove());
+        }
+    }
+    arrange();
+    phone.addEventListener('change', arrange);
+})();
+</script>
 </body>
 </html>

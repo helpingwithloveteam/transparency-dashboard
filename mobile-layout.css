@@ -1,0 +1,53 @@
+@media screen and (max-width: 700px) {
+    html { scroll-padding-bottom: 68px; }
+    body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+    .top-whatsapp-highlight-link { padding: 10px 14px; text-align: left; border-bottom-width: 1px; box-shadow: none; }
+    .top-whatsapp-highlight-link a { justify-content: flex-start !important; gap: 10px !important; }
+    .header-ngo-logo { width: 34px; height: 34px; flex: none; }
+    .top-whatsapp-title-line { font-size: 17px; letter-spacing: .045em; line-height: 1.25; }
+    .top-whatsapp-sub-line { margin-top: 2px; font-size: 12px; line-height: 1.4; }
+    .mobile-details { min-width: 0; }
+    .mobile-details > summary { cursor: pointer; padding: 11px 12px; min-height: 44px; box-sizing: border-box; font-size: 13px; font-weight: 650; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+    .mobile-details > summary:focus-visible, .mobile-tools button:focus-visible { outline: 2px solid #71d6ff; outline-offset: -3px; }
+    .mobile-notice { color: #ffe7eb; background: #51182c; border-bottom: 1px solid #84364b; }
+    .mobile-notice > summary { padding-inline: 14px; }
+    .mobile-notice .news-ticker-container { background: transparent !important; border: 0 !important; padding: 0 14px 12px !important; box-shadow: none !important; }
+    .mobile-notice .ticker-badge { display: none; }
+    .mobile-notice .ticker-text-wrapper, .mobile-notice .ticker-text-flow { white-space: normal; }
+    .mobile-notice .ticker-text-flow { animation: none; padding: 0; font-size: 13px !important; font-weight: 400 !important; line-height: 1.5; letter-spacing: normal !important; }
+    #emergencyAlertBanner { flex-wrap: wrap; gap: 6px; }
+    #emergencyAlertBanner .ticker-text-wrapper { white-space: normal; }
+    .system-top-banner { display: grid; grid-template-columns: minmax(0,1fr) auto !important; gap: 6px; align-items: start; padding: 5px 12px; }
+    .mobile-calendar > summary { padding-inline: 0; color: #ccdfed; }
+    .mobile-calendar[open] { grid-column: 1 / -1; }
+    .mobile-calendar .top-banner-meta-left { display: grid; gap: 6px; padding: 5px 0 9px; text-align: left; justify-content: stretch; font-size: 13px; line-height: 1.45; }
+    #topBannerNextPrayerPill { justify-self: start; }
+    .top-banner-action-right { width: auto; justify-self: end; }
+    .top-banner-action-right #adminControlBtn { width: auto; min-height: 44px; padding: 6px 10px !important; font-size: 12px !important; border-radius: 8px !important; box-shadow: none !important; }
+    .dua-request-strip { padding: 11px 14px !important; border-bottom-width: 1px !important; background: #10263c !important; }
+    .dua-request-strip > div { gap: 6px !important; }
+    .dua-request-strip > div > div { align-items: flex-start !important; }
+    .dua-request-strip > div > div > span { display: none; }
+    .dua-request-strip strong { font-size: 14px !important; line-height: 1.4; }
+    .dua-request-strip strong + span { display: block; margin-top: 3px; line-height: 1.45; font-size: 12px !important; }
+    .dua-request-strip .btn-core { min-height: 44px; font-size: 12px !important; border-radius: 7px !important; background: #12634f !important; }
+    #dashboardPage .app-container { padding: 12px; }
+    .mobile-menu { margin: 0 0 12px; background: #102034; border: 1px solid #314961; border-radius: 9px; color: #e6f1f7; }
+    .mobile-menu .navigation-tabs-container, .mobile-menu .admin-nav-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding: 0 8px 8px; margin: 0; border: 0; width: 100%; box-sizing: border-box; }
+    .mobile-menu button { white-space: normal !important; text-align: left; min-height: 44px; padding: 7px 10px !important; font-size: 13px !important; line-height: 1.35; box-shadow: none !important; }
+    .budget-alert-banner { font-size: 13px; line-height: 1.5; padding: 11px 12px; margin: 0 0 10px; }
+    .monthly-target { margin: 0 0 12px !important; padding: 12px !important; }
+    .monthly-target > div:first-child, .monthly-target > div:first-child > div { display: grid !important; gap: 6px !important; justify-content: stretch !important; }
+    .monthly-target > div:first-child > div { grid-template-columns: minmax(0,1fr) auto; }
+    #goalPercentText { grid-column: 1; grid-row: 1; font-size: 13px !important; }
+    .monthly-target button { grid-column: 2; grid-row: 1; min-height: 44px; border-radius: 7px !important; background: #614219 !important; }
+    .monthly-target > div:last-child { height: 8px !important; }
+    .card-view, .sub-pages-routing-station, .main-dashboard-layout, .giving-panel { min-width: 0; }
+    .giving-panel .giving-grid { grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr)); }
+    .giving-panel .giving-actions { gap: 6px; }
+    .giving-panel .giving-actions button { min-height: 44px; }
+    .mobile-tools { position: fixed; z-index: 998; inset: auto 0 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: #112034; border-top: 1px solid #32455d; padding: 2px 8px calc(2px + env(safe-area-inset-bottom)); }
+    .mobile-tools button { position: static; width: 100%; height: 44px; gap: 6px; margin: 0; background: transparent; border: 0; box-shadow: none; color: #dce8f1; border-radius: 6px; transform: none; font-size: 14px; }
+    .mobile-tools button span { font: 600 12px/1.2 system-ui,sans-serif; }
+    #floatingChatWidget { bottom: calc(53px + env(safe-area-inset-bottom)); right: 10px; width: 350px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 72px); overflow-y: auto; }
+}
